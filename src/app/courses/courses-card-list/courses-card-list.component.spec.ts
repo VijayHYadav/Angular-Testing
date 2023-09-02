@@ -56,8 +56,11 @@ describe('CoursesCardListComponent', () => {
 
     component.courses = setupCourses();
 
-    // Please check next commit 
-    // fixture.detectChanges();
+    // IMP This triggers the change detections.
+    fixture.detectChanges();
+
+    // helps in debugging.
+    // console.log(el.nativeElement.outerHTML)
 
     const cards = el.queryAll(By.css(".course-card"));
 
