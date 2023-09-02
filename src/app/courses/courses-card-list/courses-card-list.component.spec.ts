@@ -13,6 +13,11 @@ import {setupCourses} from '../common/setup-test-data';
 
 describe('CoursesCardListComponent', () => {
 
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+        imports: [CoursesModule] // very easy way to configure testbed. In order for this to work,it's important that the coursesmodule to  only import commonmoudle
+    })
+});
 
   it("should create the component", () => {
 
