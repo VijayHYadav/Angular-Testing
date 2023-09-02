@@ -4,26 +4,40 @@ import { LoggerService } from "./logger.service";
 
 describe('CalculatorService', () => {
 
-    it('should add two numbers', () => {
-        const logger = jasmine.createSpyObj("LoggerService", ["log"]); 
+    let calculator: CalculatorService;
+    let loggerSpy: any;
+    
+    beforeEach(() => {
+        console.log("Calling BeforeEach");
+
+        loggerSpy = jasmine.createSpyObj("LoggerService", ["log"]); 
        
         // if the method return the some sort of value, we could define it here.
         // logger.log.and.returnValue(value);
 
-        const calculator = new CalculatorService(logger);
+        calculator = new CalculatorService(loggerSpy);
+        
+    });
+
+    it('should add two numbers', () => {
+
+        console.log("Calling Add");
 
         const result = calculator.add(2, 2);
 
         expect(result).toBe(4);
 
-        expect(logger.log).toHaveBeenCalledTimes(1);
+        expect(loggerSpy.log).toHaveBeenCalledTimes(1);
     });
 
     it('should substract two numbers', () => {
-        const calculator = new CalculatorService(new LoggerService());
+        console.log("Calling Sub");
+
         const result = calculator.subtract(2, 2);
 
         expect(result).toBe(0, "unexpected substraction result");
+        
+        expect(loggerSpy.log).toHaveBeenCalledTimes(1);
     });
     
 });
