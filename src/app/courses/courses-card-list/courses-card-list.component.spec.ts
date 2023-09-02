@@ -25,6 +25,9 @@ describe('CoursesCardListComponent', () => {
   // itself.
   let fixture: ComponentFixture<CoursesCardListComponent>;
   
+  // Helps to query element.
+  let el: DebugElement;
+
   // async:  it makes beforeEach async, async is not similar to async await.
   beforeEach(async(() => {
     TestBed.configureTestingModule({
@@ -36,6 +39,7 @@ describe('CoursesCardListComponent', () => {
         // saving the fixture 
         fixture = TestBed.createComponent(CoursesCardListComponent);
         component = fixture.componentInstance;
+        el = fixture.debugElement;
 
     });
 
@@ -44,14 +48,21 @@ describe('CoursesCardListComponent', () => {
   it("should create the component", () => {
 
    expect(component).toBeTruthy();
-   console.log(component);
 
   });
 
 
   it("should display the course list", () => {
 
-    pending();
+    component.courses = setupCourses();
+
+    // Please check next commit 
+    // fixture.detectChanges();
+
+    const cards = el.queryAll(By.css(".course-card"));
+
+    expect(cards).toBeTruthy("Could not find cards");
+    expect(cards.length).toBe(12, "Unexpected number of courses");
 
   });
 
