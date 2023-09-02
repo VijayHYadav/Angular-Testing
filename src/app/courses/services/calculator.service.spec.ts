@@ -1,5 +1,7 @@
 import { CalculatorService } from "./calculator.service";
 import { LoggerService } from "./logger.service";
+import { TestBed } from '@angular/core/testing';
+
 
 
 describe('CalculatorService', () => {
@@ -15,7 +17,14 @@ describe('CalculatorService', () => {
         // if the method return the some sort of value, we could define it here.
         // logger.log.and.returnValue(value);
 
-        calculator = new CalculatorService(loggerSpy);
+        TestBed.configureTestingModule({
+            providers:[
+                CalculatorService,
+                { provide: LoggerService, useValue: loggerSpy }
+            ]
+        });
+
+        calculator = TestBed.get(CalculatorService);
         
     });
 
