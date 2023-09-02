@@ -3,7 +3,6 @@ import { LoggerService } from "./logger.service";
 import { TestBed } from '@angular/core/testing';
 
 
-
 describe('CalculatorService', () => {
 
     let calculator: CalculatorService;
@@ -39,6 +38,8 @@ describe('CalculatorService', () => {
         expect(loggerSpy.log).toHaveBeenCalledTimes(1);
     });
 
+    // disable it
+    // xit('should substract two numbers', () => {
     it('should substract two numbers', () => {
         console.log("Calling Sub");
 

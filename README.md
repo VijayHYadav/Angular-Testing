@@ -9,3 +9,13 @@ utility methods
 commands
 >> npm run test
 >> ng test --no-watch
+
+// disable test
+// xdescribe('CalculatorService', () => {
+// focus test
+// fdescribe('CalculatorService', () => {
+
+// disable it
+// xit('should substract two numbers', () => {
+// focus test
+// fit('should substract two numbers', () => {
