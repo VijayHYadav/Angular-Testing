@@ -5,12 +5,19 @@ import { LoggerService } from "./logger.service";
 describe('CalculatorService', () => {
 
     it('should add two numbers', () => {
-        const calculator = new CalculatorService(new LoggerService());
+        const logger = jasmine.createSpyObj("LoggerService", ["log"]); 
+       
+        // if the method return the some sort of value, we could define it here.
+        // logger.log.and.returnValue(value);
+
+        const calculator = new CalculatorService(logger);
+
         const result = calculator.add(2, 2);
 
         expect(result).toBe(4);
-    });
 
+        expect(logger.log).toHaveBeenCalledTimes(1);
+    });
 
     it('should substract two numbers', () => {
         const calculator = new CalculatorService(new LoggerService());
