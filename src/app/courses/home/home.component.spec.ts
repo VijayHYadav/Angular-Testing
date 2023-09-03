@@ -1,0 +1,98 @@
+import {async, ComponentFixture, fakeAsync, flush, flushMicrotasks, TestBed} from '@angular/core/testing';
+import {CoursesModule} from '../courses.module';
+import {DebugElement} from '@angular/core';
+
+import {HomeComponent} from './home.component';
+import {HttpClientTestingModule, HttpTestingController} from '@angular/common/http/testing';
+import {CoursesService} from '../services/courses.service';
+import {HttpClient} from '@angular/common/http';
+import {COURSES} from '../../../../server/db-data';
+import {setupCourses} from '../common/setup-test-data';
+import {By} from '@angular/platform-browser';
+import {of} from 'rxjs';
+import {NoopAnimationsModule} from '@angular/platform-browser/animations';
+import {click} from '../common/test-utils';
+
+
+
+
+describe('HomeComponent', () => {
+
+  let fixture: ComponentFixture<HomeComponent>,
+    component:HomeComponent,
+    el: DebugElement,
+    coursesService: any;
+
+
+  beforeEach(async(() => {
+
+    const coursesServiceSpy = jasmine.createSpyObj('CoursesService', ['findAllCourses'])
+
+    TestBed.configureTestingModule({
+    // imports: []
+    // We are going to add a couple of imports just like before.
+    // We are going to add the full coursesmodule containing all the components that our home component is
+    // going to need.
+    // You might choose to split this up into smaller modules depending on the application, but the idea is
+    // that we define here a module that we can quickly import here in our test.
+    // And alternative way is to list here all the components needed test by test.
+    // If your application is already split up into several lazy loading modules, then you can import here
+    // only the module that contains the component being tested.
+    // Otherwise, if your application has a very large number of components, you might consider importing
+    // here the components one by one.
+      imports: [
+          CoursesModule,
+          NoopAnimationsModule
+      ],
+
+      providers: [
+          {provide: CoursesService, useValue: coursesServiceSpy}
+      ]
+
+  }).compileComponents()
+      .then(() => {
+          fixture = TestBed.createComponent(HomeComponent);
+          component = fixture.componentInstance;
+          el = fixture.debugElement;
+      });
+
+
+  }));
+
+  it("should create the component", () => {
+
+    expect(component).toBeTruthy();
+
+  });
+
+
+  it("should display only beginner courses", () => {
+
+    pending();
+
+  });
+
+
+  it("should display only advanced courses", () => {
+
+      pending();
+
+  });
+
+
+  it("should display both tabs", () => {
+
+    pending();
+
+  });
+
+
+  it("should display advanced courses when tab clicked", () => {
+
+    pending();
+
+  });
+
+});
+
+
