@@ -19,3 +19,7 @@ commands
 // xit('should substract two numbers', () => {
 // focus test
 // fit('should substract two numbers', () => {
+
+fakeAsync: it helps to not write expect nested callback.
+
+flush: by using the flush we are making sure that all of  these timeouts are executed before.
