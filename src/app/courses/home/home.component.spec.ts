@@ -112,7 +112,7 @@ describe('HomeComponent', () => {
   });
 
 
-  it("should display advanced courses when tab clicked", () => {
+  it("should display advanced courses when tab clicked", (done: DoneFn) => {
 
     coursesService.findAllCourses.and.returnValue(of(setupCourses()));
 
@@ -123,14 +123,19 @@ describe('HomeComponent', () => {
     click(tabs[1]);
 
     fixture.detectChanges();
+    
+    setTimeout(() => {
 
-    const cardTitles = el.queryAll(By.css('.mat-mdc-card-title'));
+      const cardTitles = el.queryAll(By.css('.mat-mdc-tab-body-active .mat-mdc-card-title'));
 
-    console.log(cardTitles);
+      expect(cardTitles.length).toBeGreaterThan(0, "Could not find card titles");
 
-    expect(cardTitles.length).toBeGreaterThan(0,"Could not find card titles");
+      expect(cardTitles[0].nativeElement.textContent).toContain("Angular Security Course");
 
-    expect(cardTitles[0].nativeElement.textContent).toContain("Angular Security Course");
+      done();
+
+    }, 500);
+
 
   });
 
