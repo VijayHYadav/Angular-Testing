@@ -1,4 +1,4 @@
-import {async, ComponentFixture, fakeAsync, flush, flushMicrotasks, TestBed} from '@angular/core/testing';
+import {async, ComponentFixture, fakeAsync, flush, flushMicrotasks, TestBed, waitForAsync} from '@angular/core/testing';
 import {CoursesModule} from '../courses.module';
 import {DebugElement} from '@angular/core';
 
@@ -139,7 +139,7 @@ describe('HomeComponent', () => {
 
   });
 
-  it("should display advanced courses when tab clicked flush();", fakeAsync(() => {
+  it("should display advanced courses when tab clicked flush(); - fakeAsync", fakeAsync(() => {
 
     coursesService.findAllCourses.and.returnValue(of(setupCourses()));
 
@@ -160,6 +160,37 @@ describe('HomeComponent', () => {
 
     expect(cardTitles[0].nativeElement.textContent).toContain("Angular Security Course");
     
+  }));
+
+  // waitForAsync support http and fakeAsync doesn't
+  it("should display advanced courses when tab clicked flush(); waitForAsync", waitForAsync(() => {
+
+    coursesService.findAllCourses.and.returnValue(of(setupCourses()));
+
+    fixture.detectChanges();
+
+    const tabs = el.queryAll(By.css(".mdc-tab"));
+
+    click(tabs[1]);
+
+    fixture.detectChanges();
+
+    // So this  is the callback that the async test zone is going to call whenever
+    // all the asynchronous operations that the test zone has detected inside the .code.
+    // So if we would have here several calls to settimeout, promise, requestanimationframe etc.
+    // when all those asynchronous operations are completed
+    fixture.whenStable().then(() => {
+
+      console.log("called whenStable()");
+      
+      const cardTitles = el.queryAll(By.css('.mat-mdc-tab-body-active .mat-mdc-card-title'));
+  
+      expect(cardTitles.length).toBeGreaterThan(0, "Could not find card titles");
+  
+      expect(cardTitles[0].nativeElement.textContent).toContain("Angular Security Course");
+    
+    });
+
   }));
 
 });

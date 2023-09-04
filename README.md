@@ -41,3 +41,6 @@ flush: by using the flush we are making sure that all of  these timeouts are exe
 // as, for example, say a timeout or set interval are added.
 // So these are two separate queue in the JavaScript runtime for asynchronous tasks, the micro task.
 // queue and the task.
+
+Example for fakeAsync
+![](2023-09-04-11-56-17.png)
