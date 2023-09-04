@@ -125,20 +125,37 @@ it('Asynchronous test example - plain Promise() with flushMicrotasks', fakeAsync
 
 }));
 
-//IMP
-//Promise runs first then setTimeout.
+// mixes both setTimeout with microtast i.e Promise.
+it('Asynchronous test example - Promises + setTimeout()', fakeAsync(() => {
 
-// even though these are two different types of asynchronous operations, promises
-// and set timeout, they are two different types of asynchronous operations.
-// So a promise is considered a micro task.
-// This is in contrast with set timeout, which is considered either a macro task or simply a task.
-// So the difference between both is that macro tasks, let's call them like that.
-// Like said, timeout set interval Ajax calls, mouse clicks and several other browser operations.
-// All those asynchronous operations will get added to the event loop.
-// And between each of these macro tasks, the browser rendering engine is going to get a chance to update
-// the screen.
-// And this is like the case of micro tasks, such as, for example, promises.
-// So promises are added to their own separate queue, which is different than the queue where tasks such
-// as, for example, say a timeout or set interval are added.
-// So these are two separate queue in the JavaScript runtime for asynchronous tasks, the micro task.
-// queue and the task.
+    let counter = 0;
+
+    Promise.resolve()
+        .then(() => {
+
+           counter+=10;
+
+           setTimeout(() => {
+
+               counter += 1;
+
+           }, 1000);
+
+        });
+
+    expect(counter).toBe(0);
+
+    flushMicrotasks();
+
+    expect(counter).toBe(10);
+
+    // IMP tick waited for 500ms
+    tick(500);
+
+    expect(counter).toBe(10);
+
+    tick(500);
+
+    expect(counter).toBe(11);
+
+}));
