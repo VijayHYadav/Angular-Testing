@@ -65,37 +65,65 @@ it('Asynchronous test example - setTimeout()', fakeAsync(() => {
 
 }));
 
-it('Asynchronous test example - plain Promise()', () => {
+// it('Asynchronous test example - plain Promise()', () => {
+
+//     let test = false;
+
+//     console.log('Creating promise');
+    
+//     setTimeout(() => {
+//         console.log('setTimeout() first callback triggered.');
+//     });
+
+//     setTimeout(() => {
+//         console.log('setTimeout() second callback triggered.');
+//     });
+
+//     Promise.resolve().then(() => {
+        
+//         console.log('Promise first then() evaluated successfully');
+
+//         return Promise.resolve();
+//     })
+//         .then(() => {
+//             console.log('Promise second then() evaluated successfully');
+
+//             test = true;
+//         });
+
+//     console.log('Running test assertions');
+
+//     expect(test).toBeTruthy();
+
+// });
+
+it('Asynchronous test example - plain Promise() with flushMicrotasks', fakeAsync(() => {
 
     let test = false;
 
     console.log('Creating promise');
     
-    setTimeout(() => {
-        console.log('setTimeout() first callback triggered.');
-    });
-
-    setTimeout(() => {
-        console.log('setTimeout() second callback triggered.');
-    });
-
     Promise.resolve().then(() => {
         
         console.log('Promise first then() evaluated successfully');
+        
+        test = true;
 
         return Promise.resolve();
     })
         .then(() => {
             console.log('Promise second then() evaluated successfully');
 
-            test = true;
         });
+
+    //IMP
+    flushMicrotasks();
 
     console.log('Running test assertions');
 
     expect(test).toBeTruthy();
 
-});
+}));
 
 //IMP
 //Promise runs first then setTimeout.
